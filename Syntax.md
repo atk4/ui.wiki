@@ -90,6 +90,7 @@ $db = new \atk4\data\Persistence($dsn);
 $crud = new \atk4\ui\CRUD();
 
 $crud->setModel(new Order($db));
+$crud->render();
 ?>
 <html>
   <head>
