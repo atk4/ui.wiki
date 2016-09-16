@@ -100,7 +100,7 @@ $crud->setModel(new Order($db));
        $(function(){
            <?=$crud->getJS();?>
        }
-    <script>
+    </script>
   </head>
   <body>
     <?=$crud->getHTML();?>
