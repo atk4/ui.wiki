@@ -99,7 +99,7 @@ $crud->setModel(new Order($db));
     <script>
        $(function(){
            <?=$crud->getJS();?>
-       }
+       });
     </script>
   </head>
   <body>
