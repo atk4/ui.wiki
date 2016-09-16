@@ -53,7 +53,7 @@ $form->setModel(new User($db), ['username', 'password']);
 The way how buttons work is now a bit different:
 
 ```
-$button = $form->add('Button', ['test', 'spot' => 'Buttons']);  // same as \atk4\Button
+$button = $form->add('Button', ['test', 'spot' => 'Buttons']);
 ```
 
 With Semantic UI we can somewhat define actions. Here is nameless action:
