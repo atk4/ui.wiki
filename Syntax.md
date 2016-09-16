@@ -80,3 +80,30 @@ $html = $form->getHTML();  // put on page
 $js = $form->getJS();  // put inside on-ready block
 ```
 
+## Full minimalistic CRUD example.
+
+That's all you need to get a working CRUD on your page:
+
+``` php
+<?php
+$db = new \atk4\data\Persistence($dsn);
+$crud = new \atk4\ui\CRUD();
+
+$crud->setModel(new Order($db));
+?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="semantic/semantic.min.css">
+    <script src="jquery/jquery-3.1.0.min.js"></script>
+    <script src="semantic/semantic.min.js"></script>
+    <script>
+       $(function(){
+           <?=$crud->getJS();?>
+       }
+    <script>
+  </head>
+  <body>
+    <?=$crud->getHTML();?>
+  </body>
+</html>
+```
