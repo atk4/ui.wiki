@@ -1,4 +1,6 @@
-This document contains list of all possible scenarios that Agile UI could possible face. Please contribute to this document by adding your own scenario.
+HI.
+
+I have created this document to list all your possible scenarios for the UI framework. Please contribute by adding your own scenario with `> should feed my cat` and I'll comment.
 
 
 ## Forms
