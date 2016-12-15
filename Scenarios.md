@@ -11,29 +11,35 @@ and I'll comment and schedule the feature to my development cycle.
 
 ## Forms
 
+### translations
+
 > Labels should be translatable.
 
-Absolutely agree, although will need to see what's the best practice on getting translations.
+Forms read caption from field->caption property and pass it through $app->localize($label);
 
 > I guess the language of names of values in select lists/checkboxes is out-of-scope for your project?
 
-Actually i can pull related entity names from the lists, so it's included. As for the static values (e.g. male/female) it is also translatable.
+Either field->setModel() to populate from the database or it will be done automatically if form is bound with a model. Developer can adjust $title to a different field based on $app->language setting.
 
-> I need to be able to create repeating sets of fields
+### Layout
 
-You mean like having "delivery" address and "billing" address with the identical outline? That should be possible.
+> Form blocks (or fieldsets)
 
-> For repeating sets of fields, some fields must be allowed to be empty, but I guess this is about server side logic.
+Form can contain multiple models and when saved all the individual models will be saved. It should be possible to also create relations, for instance create "user" and his first "order" in the same form.
 
-Well, the default Form implementation would by default allow to input single entity, however I think multi-entry input form should be possible, something along the line of entry grid, something that could be useful to specify items on the invoice.
+> Form should be able to arrange fields into 2 columns automatically
 
-> Repeating sets of fields may be reordered
+### Multi-record entry
 
-should be possible.
+> I need to be able to create multiple records through repeating sets of fields
+
+possibly a different view, other than form that still relies on fields. This can also be a mix between Grid, instead of read-only values, the values will be inserted.
+
+> Allow dragging records up/down, store order
+
+Should be possible for read-only and editable rows. I think we should make it possible for Lister to contain fields on per-record basis capable of submitting.
 
 > A single repeating set of fields may be removed
-
-doable.
 
 > A chosen value in one select list/checkboxes may filter/alter values in a different select list/checkboxes
 
