@@ -83,3 +83,8 @@ Will have to find a way how this is doable.
 - Input validation and definition of required vs. optional things
 - Default values
 - A clear definition of data flow and data dependencies
+
+https://github.com/basic-web-components/basic-web-components/
+
+https://vuejs.org/v2/guide/components.html#Scoped-Slots
+
