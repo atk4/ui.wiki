@@ -74,3 +74,12 @@ Implemented through delayed init().
 > Should be possible to use with Bootstrap CSS (even if some features wouldn't work)
 
 Will have to find a way how this is doable.
+
+
+## Quotes from Drupal
+
+> Learning more about Vue components, it is getting clearer to me what we are missing / what is hard for our theme system:
+
+- Input validation and definition of required vs. optional things
+- Default values
+- A clear definition of data flow and data dependencies
