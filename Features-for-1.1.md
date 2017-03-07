@@ -6,17 +6,17 @@ For the version 1.1 we are inviting you to give feedback by looking through our 
 
 The "Grid" as we have it right now will be renamed into class "Table". A new class "Grid" will be created to implement what we call Grid. Next table compares various classes for data listing:
 
-|                      | Lister       | Table   | Grid                                    |
-| -------------------- | ------------ | ------- | --------------------------------------- |
-| Extends              | View         | Lister  | View                                    |
-| Template             | User-defined | Tabular | Interractive Grid                       |
-| Composition          | none         | none    | Table, Buttons, Paginatior, Quicksearch |
-| Default Root         | <ul>         | <table> | <div>                                   |
-| Proxy Methods        | none         | none    | addColumn(), addColumns(), setModel()   |
-| Data Formatting      | yes          | yes     | yes                                     |
-| Column Formatting    | no           | yes     | yes                                     |
-| Interractive Columns | no           | yes     | yes                                     |
-| Expander             | no           | yes     | yes                                     |
+|                      | Lister       | Table     | Grid                                    |
+| -------------------- | ------------ | --------- | --------------------------------------- |
+| Extends              | View         | Lister    | View                                    |
+| Template             | User-defined | Tabular   | Interractive Grid                       |
+| Composition          | none         | none      | Table, Buttons, Paginatior, Quicksearch |
+| Default Root         | `<ul>`       | `<table>` | `<div>`                                 |
+| Proxy Methods        | none         | none      | addColumn(), addColumns(), setModel()   |
+| Data Formatting      | yes          | yes       | yes                                     |
+| Column Formatting    | no           | yes       | yes                                     |
+| Interractive Columns | no           | yes       | yes                                     |
+| Expander             | no           | yes       | yes                                     |
 
 The "Grid" will also implement features that were listed for "AdvancedGrid" here: http://agile-ui.readthedocs.io/en/latest/grid.html#advanced-usage.
 
