@@ -52,6 +52,8 @@ Some examples for Action columns are provided here: http://agile-ui.readthedocs.
 
 As anything else in Agile UI, you can create your own implementation of Action Column or you could define more Actions that go inside standard Action column.
 
+(Note: as someone pointed out, I have forgot to include "Expander" support, so I'll be making sure that it's also included in 1.1)
+
 ## Table row-based JS methods
 
 Our tables contain "data-id" in each row and it can be accessed through a JavaScript chain when performing row-specific operations, but to simplify that, we are adding two methods:
