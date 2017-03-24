@@ -23,4 +23,22 @@ Now we will start doing something useful. Create an app that allow you to enter 
 
 Create a basic dashboard that will show you how much you are owed. As an extra - create a special URL that your friends can click to see how much money the owe you. It's important that you can create multiple loans for a friend.
 
-## Goal 4: 
+## Goal 4: On-Line auction
+
+It's time to sell your old gadgets. Have a phone that you no longer use? Lets create an auction for it. You have to write an app where you can enter details of your item (name, description, starting price, expiration date), then share link with your friends who can bid on it.
+
+Your friends need to create account and log-in before they can bid, so that you know who they are. Personalize your app with your unique ideas. Implement the "minimum bid" policy, e.g. If current bid is "5" and someone enters bid "10" it increases to 6 only. If there is another user who bids 8, then your system automatically increases bid amount to "9".
+
+Show how much time is left to bid.
+
+## Goal 5: Advertisement Board
+
+Create a site with number of categories (household, garden, car, etc) and actions (buy, sell, rent, exchange). Allow users to fill out a form with the ad details, which will then be displayed in the appropriate category. Extend your app to include "admin's verification" - we don't want bad ads to be advertised. Also introduce ability to display ads only for some time period (e.g. 30 days).
+
+Integrate payment gateway, so that you can pay 0.01 cent to extend your ad's lifetime to 60 days, give it a "HOT" badge and place it on top of the list in the category.
+
+Compare your project with a professional classifieds site, see which features you are lacking and add some of them.
+
+## Goal 6: Twitter
+
+Time to post tweets on your timeline. Implement your own twitter. Allow other users to follow you, then for a user show relevant tweets only. Implement other features like direct messages, re-tweeting and likes.
