@@ -32,7 +32,7 @@ There are 3 major classes at play here: Model, Field and Persistence. Each of th
 |             | Responsible                              | Not Responsible                          |
 | ----------- | ---------------------------------------- | ---------------------------------------- |
 | Field       | Storing field meta-information (label, flags, type); normalizing value; handling relations (e.g. hasOne) | Holding value, UI-presentation or anything to do with storage. |
-| Model       | Binding fields together, hooks, storing / accessing field values or defining custom methods. | Specific type handling or anything storage-related. |
+| Model       | Binding fields together, hooks, storing / accessing field values or defining custom methods. | Specific type handling or anything persistent storage-related. |
 | Persistence | Storing standard PHP types in specific database/storage, forming queries, typecasting. | Holding model structure, field types or meta-information. |
 
 So given the above setup - here is a big question..
@@ -45,14 +45,14 @@ As it turns out there are 3 stages of validation.
 
 ### 1. set() validation / normalization
 
-This process is handled by a Field class through `Field::normalize()`. When field of a specific type and configuration is asigned a certan value, in some cases it needs to be converted. Here are few examples:
+This process is handled by a Field class through `Field::normalize()`. When field of a specific type and configuration is assigned a certain value, in some cases it needs to be converted. Here are few examples:
 
 ``` php
 $m['date'] = '2018-01-03';
 echo $m['date']; // will actually be DateTime object
 
 $m['budget'] = '2,300.102';
-echo $m['budget']; // will be int 2300.10
+echo $m['budget']; // will be float 2300.10
 
 $m->addField('gender', ['enum'=>['M', 'F']]);
 $m['gender'] = 'X';  // will cause exception, value not allowed
@@ -62,7 +62,7 @@ Normalization is not a "validation" in the way you think about it, but it must m
 
 ### 2. Hook validation
 
-This is a most common type of validation. Supose you have a business requriement that "name" and "surname" values each must be longer than 2 characters. Consider this code:
+This is a most common type of validation. Suppose you have a business requirement that "name" and "surname" values each must be longer than 2 characters. Consider this code:
 
 ``` php
 $m['name'] = 'John';
@@ -71,7 +71,7 @@ $m['surname'] = 'Smith';
 $m->save();
 ```
 
-You could say that on the second line your model does not meet the validation rules, yet by line 4 those rules are now satisfied. So the validation must be called before save take place.
+You could say that on the second line your model does not meet the validation rules, yet by line 4 those rules are now satisfied. So the validation must be called before save take place and not earlier.
 
 This validation is happening in a Domain Model (since it's not relevant where and how the model is saved), so it's done with the help of Model's hook:
 
@@ -82,13 +82,13 @@ $model->addHook('beforeSave', function($model) {
 });
 ```
 
-It's alwas advisable to group exceptions together:
+It's always advisable to group exceptions together:
 
 ``` php
 throw new ValidationException(['name', 'surname']);
 ```
 
-This gives the UI layer the opportunity to display them to user simultaniouly and most Validator libraries will be able to produce extended list of errors for you.
+This gives the UI layer the opportunity to display them to user simultaneously and most Validator libraries will be able to produce extended list of errors for you.
 
 Some 3rd party code can add additional hook-based validations, for example to make sure that logged-in user is allowed to change field values.
 
@@ -132,7 +132,7 @@ $form->onSubmit(function($form) {
 });
 ```
 
-Mandatory proprety on 'user_id' will prevent `save()` operation if `$logged_user_id` is null. This won't stop the frorm from being displayed, however. Required attribute on the "name" field will add an asterisk next to the "Name" label. If user enters spaces inside the field, they will be trimmed (normalization of string type), then 'required' property will alert user if empty string is supplied.
+Mandatory property on 'user_id' will prevent `save()` operation if `$logged_user_id` is null. This won't stop the form from being displayed, however. Required attribute on the "name" field will add an asterisk next to the "Name" label. If user enters spaces inside the field, they will be trimmed (normalization of string type), then 'required' property will alert user if empty string is supplied.
 
 If monetary field is left blank, then it is storing `null`. By setting 'mandatory' we make sure that some amount is entered, although it can be zero. 
 
@@ -140,7 +140,7 @@ It's important to note, that "required" rule is considered during 1-set validati
 
 # User Interface
 
-When it comes to User Interface each component can have a sligthtly different handling of data validation but any component will follow the rules set out by Agile Data. 
+When it comes to User Interface each component can have a slightly different handling of data validation but any component will follow the rules set out by Agile Data. 
 
 The most common component for data entry is Form, so I'll break down all the Form sub-components and their responsibility areas. 
 
@@ -161,11 +161,11 @@ As you can see from the diagram, most of the work is happening inside `Form::loa
 
 ## Grouping errors together
 
-For usability errors must be grouped together if possible. Practically it's not always possible, for example if your business rule says "start_date < end_date" this preceeds by the check that validates date format of both fields. If date format is incorrect, it's not possible to carry out the comparison.
+For usability errors must be grouped together if possible. Practically it's not always possible, for example if your business rule says "start_date < end_date" this precedes by the check that validates date format of both fields. If date format is incorrect, it's not possible to carry out the comparison.
 
 ### Phase 1 - Automatic Single-field Checks
 
-During loading of the post fields, converting their types and setting those types into $model, each field will be processed individually. If field "start_date" fails to convert into date, the error will be displayed, but the process will continue with next field. This phase will also make sure that "required" and "mandatory" fields have their values specified proprely.
+During loading of the post fields, converting their types and setting those types into $model, each field will be processed individually. If field "start_date" fails to convert into date, the error will be displayed, but the process will continue with next field. This phase will also make sure that "required" and "mandatory" fields have their values specified properly.
 
 At the end of this phase, Form will convert check what field data changed during `normalization`. List of fields and their 'modified' values will be transmitted to the Form using JS Actions and user will see them inside a form. For instance, entering "tomorrow" inside a date field may be normalized into an actual date that will be sent back into the form UI even if rest of the form failed to validate.
 
@@ -179,7 +179,7 @@ If "Exception" is raised inside submission Handler, then Form will not catch it 
 
 ### If everything was successful
 
-If phase 1 was completed without errors and phase 2 was also successful, this dose not mean there are no errors on the form. onSubmit handler may still return `form->error()` actions which will display errors. 
+If phase 1 was completed without errors and phase 2 was also successful, this does not mean there are no errors on the form. onSubmit handler may still return `form->error()` actions which will display errors. 
 
 Form does not really distinguish between different JS actions and will simply execute them inside the browser.
 
