@@ -40,7 +40,7 @@ Additionally, try the following:
  - deploy your app to heroku, use ClearDB add-on to store data
  - add hints, messages and improve layouts on your page - use boxes, labels etc where possible
 
-composer.json
+*composer.json* file to use
 ```
 {
     "require": {
@@ -53,9 +53,8 @@ composer.json
     }
 }
 ```
-
-
-
+After you create this file, call `composer update`.
+Also please create /lib sub-folder where you should place all your class definition files like data Models.
 
 ## Goal 4: On-Line auction
 
