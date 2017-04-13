@@ -27,7 +27,7 @@ Create a basic dashboard that will show you how much you are owed. As an extra -
 
  - start new app in a new folder
  - `composer require atk4/ui` to install Agile UI 1.1.0 (or later)
- - create init.php, set up database connection in this file, $api and $layout, populate menu.
+ - create init.php, set up database connection in this file, $app and $layout, populate menu.
  - create friends.php, create Friend model, add CRUD for editing your friends
  - create lend.php with a form to lend money, first make it list friends, then when friend is selected, ask to enter amount you are lending. Link with Loan model
  - create formulas for Friend to calculate total loans
