@@ -40,6 +40,23 @@ Additionally, try the following:
  - deploy your app to heroku, use ClearDB add-on to store data
  - add hints, messages and improve layouts on your page - use boxes, labels etc where possible
 
+composer.json
+```
+{
+    "require": {
+        "atk4/ui": "^1.1"
+    },
+    "autoload":{
+        "psr-0":{
+            "": ["lib/"]
+        }
+    }
+}
+```
+
+
+
+
 ## Goal 4: On-Line auction
 
 It's time to sell your old gadgets. Have a phone that you no longer use? Lets create an auction for it. You have to write an app where you can enter details of your item (name, description, starting price, expiration date), then share link with your friends who can bid on it.
