@@ -23,6 +23,23 @@ Now we will start doing something useful. Create an app that allow you to enter 
 
 Create a basic dashboard that will show you how much you are owed. As an extra - create a special URL that your friends can click to see how much money the owe you. It's important that you can create multiple loans for a friend.
 
+(I've broken down this into multiple minor steps):
+
+ - start new app in a new folder
+ - `composer require atk4/ui` to install Agile UI 1.1.0 (or later)
+ - create init.php, set up database connection in this file, $api and $layout, populate menu.
+ - create friends.php, create Friend model, add CRUD for editing your friends
+ - create lend.php with a form to lend money, first make it list friends, then when friend is selected, ask to enter amount you are lending. Link with Loan model
+ - create formulas for Friend to calculate total loans
+ - create repay.php where friend can enter his email, then see how much money he must repay
+
+Additionally, try the following:
+
+ - use git repository locally
+ - register on github.com, store your repository there
+ - deploy your app to heroku, use ClearDB add-on to store data
+ - add hints, messages and improve layouts on your page - use boxes, labels etc where possible
+
 ## Goal 4: On-Line auction
 
 It's time to sell your old gadgets. Have a phone that you no longer use? Lets create an auction for it. You have to write an app where you can enter details of your item (name, description, starting price, expiration date), then share link with your friends who can bid on it.
