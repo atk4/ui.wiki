@@ -12,4 +12,5 @@ Welcome to the atk44 wiki!
 - http://demo.feelinart.com
 - http://semantic-org.github.io/example-github/
 - https://ehkoo.github.io/semantic-ui-examples/
+- https://atk.saasty.app/admin/ (Weekly meeting planner)
 
