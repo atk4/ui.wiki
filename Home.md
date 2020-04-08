@@ -1,4 +1,4 @@
-Welcome to the atk44 wiki!
+Welcome to the atk4 wiki!
 
 
 [Syntax](Syntax)
